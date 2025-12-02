@@ -1,0 +1,29 @@
+<h3>ngIf</h3>
+<div style="background-color: aqua;" *ngIf="showD; else meuTemplate">DIV</div>
+
+<ng-template #meuTemplate>
+    <div style="background-color: red;" >DIV OTHER</div>
+</ng-template>
+
+<ng-container *ngIf="showD; then t1; else t2"></ng-container>
+<ng-template #t1>
+    <div style="background-color: bisque;" >DIV container</div>
+</ng-template>
+<ng-template #t2>
+    <div style="background-color: teal;" >DIV OTHER container</div>
+</ng-template>
+
+<button (click)="showDiv()">show</button>
+
+<br/><br/>
+
+<h3>ngFor</h3>
+<div class="list">
+    <div class="item" [class.item__odd]="isOdd" *ngFor="let p of listPessoas; let i = index; let isOdd = odd; let isEven = even; let isLast = last" (click)="itemSelecionado(p, i)" [class.item--highlighted]="itemSelected === i" (mousemove)="itemSelecionado(p, i)">
+        <p class="item__name">nome: {{p.name}} {{isOdd}}</p>
+        <p class="item__age">idade: {{p.idade}}</p>
+    </div>
+</div>
+
+<h3>ngStyle</h3>
+<h3>ngClass</h3>

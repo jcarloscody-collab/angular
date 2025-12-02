@@ -1,0 +1,15 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@100;400;600;800&family=Roboto+Mono:wght@100&display=swap');
+@import 'variables';
+//https://fonts.google.com/specimen/Poppins
+.button {
+        padding: 10px;
+        font-size: 16px;
+        text-align: center;
+        margin-top: 10px;
+        border-radius: 25px;
+        background-color: $bgColor;
+        cursor: pointer;
+        font-weight: bold;
+}
+
+

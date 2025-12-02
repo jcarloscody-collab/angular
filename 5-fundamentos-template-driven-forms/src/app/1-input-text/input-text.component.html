@@ -1,0 +1,22 @@
+<input ngModel [ngModel]="'model'" (ngModelChange)="onChange($event)"/>
+<p>{{ngModelChange}}</p>
+
+<input [ngModel]="ngModelChange"  (ngModelChange)="onChange($event)"/>
+<br/>
+<input [(ngModel)]="ngModelChange" />
+<br/><br/><br/><br/>
+
+<input class="onlyHere" ngModel #meuInputFormControl="ngModel" required minlength="5"
+  [ngClass]="{
+    'valid': meuInputFormControl.valid,
+    'invalid': meuInputFormControl.invalid
+  }"
+/>
+
+<p *ngIf="!meuInputFormControl.valid">Campo nome obrigatorio</p>
+<p *ngIf="meuInputFormControl.value?.length<5">min de 5 caracter</p>
+<p *ngIf="meuInputFormControl.hasError('minlength')">min de 5 caracter</p>
+<p (click)="onChange2()">valid: {{meuInputFormControl.valid}}</p>
+<p>valid: {{meuInputFormControlvalid}}</p>
+<p>touched: {{meuInputFormControl.touched}}</p>
+<p>dirty: {{meuInputFormControl.dirty}}</p>

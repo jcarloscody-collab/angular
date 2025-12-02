@@ -1,0 +1,26 @@
+<h2>Componente Card</h2>
+<div class="card">
+  <div class="card__plan card__item">
+    Interpolação Plano <b>{{ tipo }}</b>
+  </div>
+  <div class="card__plan card__item">
+    Plano @Input() <b>{{ plType }}</b>
+  </div>
+  <div class="card__plan card__item">
+    Plano <b>{{ plano.infos?.tipo }}</b>
+  </div>
+  <div class="card__price card__item">R${{ preco + 100 }},00</div>
+  <div class="card__price card__item">{{ getPrice() }}</div>
+  <div class="card__price card__item">@Input() {{ plPrice }}</div>
+  <div class="card__price card__item">transform:::  {{ plPriceTransform }}</div>
+  
+  <app-card-button (clickButtonEmitter)="clickButtonRecevied($event)" descricao="asdas"/>
+  
+  <app-card-button  />
+  
+  <div class="button">aas</div>
+  
+  <mat-slider min="1" max="5" step="0.5" value="1.5">
+    <input matSliderThumb />
+  </mat-slider>
+</div>

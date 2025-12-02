@@ -1,0 +1,12 @@
+<h1>Children View</h1>
+<button #meuButton *ngFor="let btn of buttonsList"
+(click)="clique($event)"
+>
+    {{btn}}
+</button>
+
+<button 
+(click)="reset()"
+>
+    reset
+</button>

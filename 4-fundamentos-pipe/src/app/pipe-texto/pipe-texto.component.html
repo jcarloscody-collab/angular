@@ -1,0 +1,88 @@
+{{ pessoa.nome | uppercase}}
+<br/>
+{{ pessoa.nome }}
+
+<br/>
+
+{{ pessoa | json }}
+<br/>
+{{ pessoa | json | uppercase }}
+<br/>
+{{ pessoa | json | titlecase }}
+<br/>
+{{ pessoa.status | userStatus }}
+<br/>
+{{ [1,2,3,4,5,6,7,8] | slice : 0 : 3 }}
+<br/>
+{{pessoa.nome | truncate : 2 : 2 | uppercase}}
+<br/>
+<h3>DATA:</h3>
+Data Convertida: {{ pessoa.dataUTCString | date : 'full'}}
+<br/>
+Data pegando o injection token: {{ pessoa.dataUTCString | date  }}
+<br/>
+Data UTC-0: {{ pessoa.dataUTCString | date : 'full' : '+0000' : 'pt-BR'}}
+<br/>
+TimeStamp: {{ 1697922000000 | date : 'full' }}
+<br/>
+Data Objeto: {{ pessoa.dataObjeto | date : 'full' }}
+<br/>
+Data curto: {{ pessoa.dataObjeto | date : 'short' }}
+<br/>
+Data curto: {{ pessoa.dataObjeto | date : 'medium' }}
+<br/>
+Data curto: {{ pessoa.dataObjeto | date : 'long' }}
+<br/>
+Data curto: {{ pessoa.dataObjeto | date : 'full' }}
+<br/>
+Data curto: {{ pessoa.dataObjeto | date : "'Hoje é' EEEE 'dia' dd 'de' MMMM 'de' YYYY 'às' HH:mm zzzz" : undefined : 'pt-BR' }}
+<br/>
+Data curto: {{ pessoa.dataObjeto | date : '"Hoje é" EEEE "dia" dd "de" MMMM "de" YYYY "às" HH:mm zzzz' }}
+
+
+<br/>
+<h3>NUMERO DECIMAL 'min de interiros.min de decimal - max de decimal'</h3>
+en-US: {{pessoa.decimal1}} -> {{ pessoa.decimal1 | number : '3.0-2' : 'en-US' }}
+<br/>
+pt-BR:{{pessoa.decimal1}} -> {{ pessoa.decimal1 | number : '3.0-2' : 'pt-BR' }}
+<br/>
+pt-BR:{{pessoa.decimal2}} -> {{ pessoa.decimal2 | number : '.0-0' : 'pt-BR' }}
+<br/>
+pt-BR:{{pessoa.decimal2}} -> {{ pessoa.decimal2 | number : '.0-0' : 'pt-BR' }}
+<br/>
+pt-BR:{{pessoa.decimal2}} -> {{ pessoa.decimal2 | number  }}
+
+<br/>
+<h3>MOEDA LOCAL</h3>
+default: {{pessoa.moeda1}} -> {{ pessoa.moeda1 | currency  }}
+<br/>
+BRL: {{pessoa.moeda1}} -> {{ pessoa.moeda1 | currency : 'USD' : false : undefined : 'en-US'}}
+<br/>
+BRL code: {{pessoa.moeda1}} -> {{ pessoa.moeda1 | currency : 'BRL' : 'code' : '5.2-3' }}
+<br/>
+BRL symbol: {{pessoa.moeda1}} -> {{ pessoa.moeda1 | currency : 'BRL' : 'symbol'  }}
+<br/>
+BRL symbol-narrow: {{pessoa.moeda1}} -> {{ pessoa.moeda1 | currency : 'BRL' : 'symbol-narrow'  }}
+<br/>
+BRL: {{pessoa.moeda1}} -> {{ pessoa.moeda1 | currency : 'BRL' : 'TESTE'  }}
+<br/>
+BRL: {{pessoa.moeda1}} -> {{ pessoa.moeda1 | currency : 'BRL' : 'code'  }}
+<br/>
+BRL: {{pessoa.moeda1}} -> {{ pessoa.moeda1 | currency  }}
+
+<br/>
+<h3>OBSERVABLE</h3>
+OBSERVABLE manual ::: {{user | json}}
+<br/>
+<br/>
+OBSERVABLE async
+<p *ngIf="(user$ | async) as meuUser">
+    {{meuUser | json}}
+</p>
+<button (click)="get(1)">1</button>
+<button (click)="get(2)">2</button>
+<br/>
+<button (click)="getList()">aLL</button>
+<p *ngIf="(userAll$ | async) as meuUser">
+    {{meuUser | json}}
+</p>

@@ -1,0 +1,10 @@
+<form ngNoForm>
+
+</form>
+
+<form ngForm #f="ngForm" (ngSubmit)="onSubmit(f)">
+    <input name="in" [ngModel]="'zx'" required />
+    <input name="in2" [ngModel]="'zx'" required />
+    <p>Válido: {{f.valid}}</p>
+    <button>Submit</button>
+</form>

@@ -1,0 +1,26 @@
+<h1>Card2</h1>
+
+<app-card-button/>
+
+<mat-slider min="1" max="5" step="0.5" value="1.5">
+    <input matSliderThumb>
+</mat-slider>
+
+<br/>
+<input [type]="typeInput" id="input" [value]="propertybinding" [disabled]="isDisable" (keyup)="keyupInput($event)">
+
+<button (click)="enableInput()">propertybinding Button</button>
+<br/><br/>
+
+<button [attr.title]="titleButton" [attr.disabled]="disableButton ? true : null" > attribute binding</button>
+
+<br/><br/>
+
+<button [style.width]="widthButton" [style.backgroundColor]="backgroundColorButton">style binding</button>
+<button [style.width.px]="widthButtonSemPX" [style.backgroundColor]="backgroundColorButton">style binding</button>
+<button [style]="widthButtonSemPX" [style.backgroundColor]="backgroundColorButton">style binding</button>
+
+<br/><br/>
+
+<button [class.red-b]="true">css class binding</button>
+<button [class.green_b]="green_b">css class binding</button>

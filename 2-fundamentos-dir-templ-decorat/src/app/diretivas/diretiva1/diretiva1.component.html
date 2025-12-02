@@ -1,0 +1,13 @@
+<h2> Sem diretiva</h2>
+<p [ngStyle]="{
+    'background-color': addbg ? 'orange' : 'transparent'
+}" (mouseover)="onMouseOver()" (mouseout)="onMouseOut()">sem diretiva1 works!</p>
+
+
+<br/><br/>
+
+<h2> Com diretiva</h2>
+<p appHighlight >COM DIRETGIVA</p>
+
+<h2> Com diretiva Passagem de valor</h2>
+<input appHighlight backGround="background-color: blue;"  txtColor="orange"/>

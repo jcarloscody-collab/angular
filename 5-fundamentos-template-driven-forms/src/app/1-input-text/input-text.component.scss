@@ -1,0 +1,17 @@
+.valid {
+    border-color: green;
+}
+
+.invalid {
+    border-color: red;
+}
+
+//class do angular. se ele estiver sujo mostra isso
+.ng-dirty {
+    background-color: aquamarine;
+}
+
+//classe do angular se ele estiver imaculado. e criei uma classe apenas para ficar com um em especifico
+.ng-pristine.onlyHere {
+    background-color: blueviolet;
+}

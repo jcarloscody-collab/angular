@@ -1,0 +1,31 @@
+<h2>ngModel</h2>
+<input type="text" #meuInputngModel ngModel value="ngModel"/>
+
+Valor: {{meuInputngModel.value}}
+<br/>
+<h2>changeDetection</h2>
+<input type="text" #meuInputchangeDetection  />
+Valor meuInputchangeDetection: {{meuInputchangeDetection.value}}
+<button (click)="changeDetection()">changeDetection</button>
+
+
+<br/>
+<h2>Two way databiding</h2>
+<input type="text" [(ngModel)]="twowaydatabiding"/>
+Valor twowaydatabiding: {{twowaydatabiding}}
+
+
+<br/>
+<h2>Passagem por Parâmetro</h2>
+<input type="text" #meuInputPassagemParametro ngModel/>
+Valor Passagem por Parâmetro: {{meuInputPassagemParametro.value}}
+<button (click)="passagemValor(meuInputPassagemParametro)">passagemValor</button>
+
+<br/>
+<h2>Escopo</h2>
+<div class="primo">
+    <!-- valor dá erro: {{inputEscopo.value}} -->
+</div>
+<div class="pai" *ngIf="true">
+    <input type="text" #inputEscopo ngModel>
+</div>

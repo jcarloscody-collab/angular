@@ -1,0 +1,28 @@
+<div class="cards-container">
+
+    <app-card [aliasInput]="cardSimples" [plPrice]="cardValue" plPriceTransform=1000></app-card>
+
+    <app-card aliasInput="cardSimples" [plPrice]="cardValue"></app-card>
+
+    <app-card2/>
+</div>
+
+<br/>
+
+<input #meuInput type="text" (keyup)="interceptar(meuInput.value)" />
+
+<br/>
+<br/>
+<br/>
+<h1>TWO WAY DATABIDING</h1>
+<app-componente1></app-componente1>
+
+
+<h1>DIRETIVAS</h1>
+<app-diretiva-componente1></app-diretiva-componente1>
+
+<br/>
+<br/>
+
+<h1>PIPES</h1>
+<app-componentes-pipe1></app-componentes-pipe1>
